@@ -1,7 +1,7 @@
 package api_marketplace.service;
 
 import org.springframework.stereotype.Service;
-
+import java.util.List;
 import api_marketplace.model.Usuario;
 import api_marketplace.repository.UsuarioRepository;
 
@@ -25,5 +25,9 @@ public class UsuarioService {
         }
 
         return usuarioRepository.save(usuario);
+    }
+
+    public List<Usuario> listarUsuarios(){
+        return usuarioRepository.findAll();
     }
 }
