@@ -1,5 +1,5 @@
 package api_marketplace.controller;
 
-public class Controllers {
+public class UsuarioController {
     
 }
