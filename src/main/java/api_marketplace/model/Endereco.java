@@ -1,4 +1,3 @@
-
 package api_marketplace.model;
 
 import jakarta.persistence.Column;
