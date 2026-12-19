@@ -39,7 +39,7 @@ public class Produto {
 
     
     @Column(nullable = false)
-    private boolean ativo;
+    private Boolean ativo;
 
     
     @DecimalMin(value = "0.01", message = "O valor deve ser maior que zero")
@@ -57,7 +57,7 @@ public class Produto {
         String tamanho,
         String cor,
         String imagemUrl,
-        boolean ativo,
+        Boolean ativo,
         BigDecimal valorUnitario
     ) {
         this.nome = nome;
@@ -114,11 +114,11 @@ public class Produto {
         this.imagemUrl = imagemUrl;
     }
 
-    public boolean isAtivo() {
+    public Boolean isAtivo() {
         return ativo;
     }
 
-    public void setAtivo(boolean ativo) {
+    public void setAtivo(Boolean ativo) {
         this.ativo = ativo;
     }
 
