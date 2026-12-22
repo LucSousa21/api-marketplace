@@ -1,7 +1,11 @@
+
 package api_marketplace.service;
 
-import org.springframework.stereotype.Service;
 import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import api_marketplace.model.Usuario;
 import api_marketplace.repository.UsuarioRepository;
 
@@ -14,7 +18,8 @@ public class UsuarioService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public Usuario cadastrar(Usuario usuario) {
+    // Cadastrar usuário
+    public Usuario cadastrarUsuarios(Usuario usuario) {
 
         if (usuarioRepository.existsByEmail(usuario.getEmail())) {
             throw new IllegalArgumentException("E-mail já cadastrado!");
@@ -27,7 +32,46 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
-    public List<Usuario> listarUsuarios(){
+    // Listar usuários
+    public List<Usuario> listarUsuarios() {
         return usuarioRepository.findAll();
+    }
+
+    // Atualizar usuário
+    @Transactional
+    public Usuario atualizarUsuario(Long id, Usuario dadosAtualizados) {
+
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() ->
+                    new IllegalArgumentException("Usuário não encontrado!")
+                );
+
+        if (usuarioRepository.existsByEmail(dadosAtualizados.getEmail())
+                && !usuario.getEmail().equals(dadosAtualizados.getEmail())) {
+            throw new IllegalArgumentException("E-mail já cadastrado!");
+        }
+
+        if (usuarioRepository.existsByTelefone(dadosAtualizados.getTelefone())
+                && !usuario.getTelefone().equals(dadosAtualizados.getTelefone())) {
+            throw new IllegalArgumentException("Telefone já cadastrado!");
+        }
+
+        usuario.setNome(dadosAtualizados.getNome());
+        usuario.setEmail(dadosAtualizados.getEmail());
+        usuario.setTelefone(dadosAtualizados.getTelefone());
+
+        return usuarioRepository.save(usuario);
+    }
+
+    // Deletar usuário
+    @Transactional
+    public void deletarUsuario(Long id) {
+
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() ->
+                    new IllegalArgumentException("Usuário não encontrado!")
+                );
+
+        usuarioRepository.delete(usuario);
     }
 }
