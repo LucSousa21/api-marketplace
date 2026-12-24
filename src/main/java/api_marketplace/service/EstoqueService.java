@@ -1,4 +1,3 @@
-
 package api_marketplace.service;
 
 import java.time.LocalDateTime;
@@ -8,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import api_marketplace.model.Estoque;
 import api_marketplace.model.MovimentacaoEstoque;
+import api_marketplace.model.Produto;
 import api_marketplace.repository.EstoqueRepository;
 import api_marketplace.repository.MovimentacaoEstoqueRepository;
 import api_marketplace.repository.ProdutoRepository;
@@ -31,7 +31,7 @@ public class EstoqueService {
 
     @Transactional
     public Estoque cadastrarEstoque(Estoque estoque) {
-
+        
         if (estoque.getQuantidade() == null ||
             estoque.getQuantidade() < 0) {
 
@@ -46,6 +46,23 @@ public class EstoqueService {
 
             throw new IllegalArgumentException(
                 "O produto informado não existe!"
+            );
+        }
+
+        // Pega o id do objeto Produto
+        Long produtoId = estoque.getProduto().getId();
+
+        // Realiza a busca desse produto pelo Id
+        Produto produto = produtoRepository.findById(produtoId)        
+            .orElseThrow(() -> new IllegalArgumentException(
+                "O usuário informado não existe!"
+            ));
+
+        // Verificar se o produto está ativo
+        if (!produto.isAtivo()) {
+        
+            throw new IllegalArgumentException(
+                "O produto não está ativo!"
             );
         }
 
