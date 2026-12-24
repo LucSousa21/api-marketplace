@@ -22,8 +22,8 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull
-    @Column(nullable = false)
+
+    @Column
     private LocalDateTime dataPedido;
 
     @NotBlank
