@@ -1,4 +1,3 @@
-
 package api_marketplace.service;
 
 import java.util.List;
@@ -25,11 +24,13 @@ public class EnderecoService {
         this.usuarioRepository = usuarioRepository;
     }
 
+    // Cadastrar endereço
     @Transactional
     public Endereco cadastrarEndereco(Endereco endereco) {
 
         if (endereco.getUsuario() == null ||
             endereco.getUsuario().getId() == null) {
+
             throw new IllegalArgumentException(
                 "É necessário informar um usuário para cadastrar o endereço!"
             );
@@ -47,15 +48,51 @@ public class EnderecoService {
         return enderecoRepository.save(endereco);
     }
 
+    // Listar endereços
     @Transactional(readOnly = true)
     public List<Endereco> listarEnderecos() {
         return enderecoRepository.findAll();
     }
 
+    // Buscar endereço por ID
+    @Transactional(readOnly = true)
     public Endereco buscarEnderecoPorId(Long id) {
+
         return enderecoRepository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException(
                 "Endereço não encontrado!"
             ));
+    }
+
+    // Atualizar endereço
+    @Transactional
+    public Endereco atualizarEndereco(Long id, Endereco dadosAtualizados) {
+
+        Endereco endereco = enderecoRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Endereço não encontrado!"
+            ));
+
+        endereco.setCep(dadosAtualizados.getCep());
+        endereco.setLogradouro(dadosAtualizados.getLogradouro());
+        endereco.setNumero(dadosAtualizados.getNumero());
+        endereco.setComplemento(dadosAtualizados.getComplemento());
+        endereco.setBairro(dadosAtualizados.getBairro());
+        endereco.setCidade(dadosAtualizados.getCidade());
+        endereco.setEstado(dadosAtualizados.getEstado());
+
+        return enderecoRepository.save(endereco);
+    }
+
+    // Deletar endereço
+    @Transactional
+    public void deletarEndereco(Long id) {
+
+        Endereco endereco = enderecoRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Endereço não encontrado!"
+            ));
+
+        enderecoRepository.delete(endereco);
     }
 }
